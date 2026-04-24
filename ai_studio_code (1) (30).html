@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Purba!</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- HIGH PERFORMANCE CSS --- */
+        :root {
+            --gold: #FFD700;
+            --gold-gradient: linear-gradient(135deg, #FFD700, #FDB931, #9f7928, #FFD700);
+            --bg-color: #0B132B; 
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 215, 0, 0.3);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 0%, #1C2541 0%, #0B132B 80%);
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- MAGIC WELCOME SCREEN --- */
+        #welcome-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-color); z-index: 9999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        .start-btn {
+            background: var(--gold-gradient); color: #000; border: none; padding: 15px 40px;
+            font-size: 1.5rem; font-family: 'Montserrat', sans-serif; font-weight: bold;
+            border-radius: 50px; cursor: pointer; animation: pulse 2s infinite; box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        /* --- OPTIMIZED BALLOONS --- */
+        #balloon-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: hidden; display: none; }
+        
+        .balloon {
+            position: absolute; bottom: -100px; width: 45px; height: 55px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            animation: flyUp linear infinite; 
+            will-change: transform;
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.2);
+        }
+        .balloon::before {
+            content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+            border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 8px solid inherit;
+        }
+        .balloon::after {
+            content: ''; position: absolute; bottom: -45px; left: 50%; transform: translateX(-50%);
+            width: 1px; height: 40px; background: rgba(255, 255, 255, 0.4);
+        }
+
+        @keyframes flyUp {
+            0% { transform: translateY(0); opacity: 0; }
+            10% { opacity: 0.9; }
+            100% { transform: translateY(-120vh); opacity: 0; }
+        }
+
+        /* --- MAIN LAYOUT --- */
+        #main-content { display: none; opacity: 0; transition: opacity 1s ease; position: relative; z-index: 10; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; display: flex; flex-direction: column; align-items: center; }
+
+        /* Hero */
+        .hero { text-align: center; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .greeting { font-family: 'Great Vibes', cursive; font-size: 4rem; margin-bottom: -10px; color: #fff; }
+        .name {
+            font-family: 'Montserrat', sans-serif; font-size: 6rem; font-weight: 900;
+            text-transform: uppercase; background: var(--gold-gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            line-height: 1.1; text-align: center;
+        }
+
+        /* 3D Photo */
+        .showcase { margin: 3rem 0; perspective: 1000px; }
+        .tilt-card {
+            width: 350px; height: 450px; background: rgba(255,255,255,0.02);
+            border: 2px solid var(--glass-border); border-radius: 20px; padding: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); transform-style: preserve-3d; cursor: pointer;
+        }
+        .tilt-card img { width: 100%; height: 100%; object-fit: cover; border-radius: 15px; transform: translateZ(50px); box-shadow: 0 10px 20px rgba(0,0,0,0.8); }
+
+        /* --- ENVELOPES --- */
+        .gifts-section { margin: 5rem 0; text-align: center; width: 100%; }
+        .gifts-section h2 { font-family: 'Montserrat', sans-serif; font-size: 2.5rem; color: var(--gold); margin-bottom: 4rem; }
+        .gifts-container { display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap; }
+        
+        .envelope-wrapper {
+            position: relative; width: 240px; height: 160px;
+            cursor: pointer; perspective: 1000px; margin-top: 60px; 
+            will-change: transform; transition: transform 0.3s;
+        }
+        
+        .env-back {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: #1C2541; border: 1px solid var(--glass-border); border-radius: 8px; z-index: 1;
+        }
+
+        .env-item {
+            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+            font-size: 5rem; z-index: 2; transition: all 0.5s ease;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5)); opacity: 0;
+        }
+
+        .env-front {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; z-index: 3;
+            background: rgba(255,255,255,0.1); border-radius: 0 0 8px 8px;
+            border-top: 1px solid var(--glass-border);
+            clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .env-flap {
+            position: absolute; top: 0; left: 0; width: 100%; height: 60%;
+            background: rgba(255, 255, 255, 0.15); border-bottom: 1px solid var(--glass-border); 
+            border-radius: 8px 8px 0 0; clip-path: polygon(0 0, 100% 0, 50% 100%); z-index: 4;
+            transform-origin: top; transition: transform 0.5s ease;
+        }
+
+        .env-label {
+            position: absolute; bottom: -35px; left: 0; width: 100%; text-align: center;
+            font-weight: bold; color: var(--gold); letter-spacing: 1px;
+        }
+
+        .envelope-wrapper.is-open .env-flap { transform: rotateX(180deg); z-index: 0; }
+        .envelope-wrapper.is-open .env-item { transform: translate(-50%, -80px) scale(1.2); opacity: 1; z-index: 5; }
+        .envelope-wrapper:hover:not(.is-open) { transform: translateY(-5px); }
+
+        /* Finale Modal */
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(11, 19, 43, 0.95); display: flex; justify-content: center; align-items: center;
+            z-index: 10000; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        }
+        .modal.active { opacity: 1; pointer-events: all; }
+        .modal-content { text-align: center; transform: scale(0.8); transition: transform 0.3s; }
+        .modal.active .modal-content { transform: scale(1); }
+        
+        #finale-text {
+            font-family: 'Great Vibes', cursive; font-size: 5rem; color: var(--gold);
+            line-height: 1.2; text-shadow: 0 0 20px rgba(255,215,0,0.6);
+        }
+
+        /* Buttons */
+        .btn-container { margin: 3rem 0 6rem 0; }
+        .wish-btn {
+            background: var(--gold-gradient); color: #000; border: none; padding: 20px 50px;
+            font-size: 1.8rem; font-family: 'Montserrat', sans-serif; font-weight: bold;
+            border-radius: 50px; cursor: pointer; transition: transform 0.2s;
+        }
+        .wish-btn:hover { transform: scale(1.05); }
+
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(255, 215, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); } }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .name { font-size: 3rem; }
+            .tilt-card { width: 300px; height: 400px; }
+            .envelope-wrapper { margin-bottom: 40px; }
+            #finale-text { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Background Music -->
+    <audio id="bg-music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=calm-piano-music-111106.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 2. Final Surprise Voice Music -->
+    <audio id="final-music" preload="auto">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 3. Envelope Burst/Pop Sound Base -->
+    <audio id="burst-sound" preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_c8c8a73467.mp3?filename=pop-94319.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- MAGIC WELCOME SCREEN -->
+    <div id="welcome-screen">
+        <h2 style="font-family: 'Great Vibes', cursive; font-size: 3rem; color: var(--gold); margin-bottom: 20px;">For my lovely sister...</h2>
+        <button class="start-btn" onclick="startExperience()">Open Your Surprise</button>
+    </div>
+
+    <!-- FLOATING BALLOONS -->
+    <div id="balloon-container"></div>
+
+    <!-- MAIN WEBSITE -->
+    <div id="main-content">
+        <div class="container">
+            <section class="hero">
+                <div style="border: 1px solid var(--gold); padding: 8px 25px; border-radius: 50px; font-size: 1.2rem; font-weight: 600; color: var(--gold); margin-bottom: 20px;">26th April</div>
+                <div class="greeting">Happy Birthday</div>
+                <div class="name">Purba Mandal</div>
+            </section>
+
+            <!-- 3D Photo -->
+            <section class="showcase">
+                <div class="tilt-card" data-tilt data-tilt-glare data-tilt-max-glare="0.2" data-tilt-scale="1.02">
+                    <img src="purba.jpg" alt="Purba" onerror="this.onerror=null; this.src='https://via.placeholder.com/350x450/0B132B/FFD700?text=purba.jpg';">
+                </div>
+            </section>
+
+            <!-- Envelopes Section -->
+            <section class="gifts-section">
+                <h2>Tap to open gifts 💌</h2>
+                <div class="gifts-container">
+                    
+                    <div class="envelope-wrapper" onclick="openEnvelope(this)">
+                        <div class="env-back"></div>
+                        <div class="env-item">🧸</div> 
+                        <div class="env-front"></div>
+                        <div class="env-flap"></div>
+                        <div class="env-label">Gift #1</div>
+                    </div>
+
+                    <div class="envelope-wrapper" onclick="openEnvelope(this)">
+                        <div class="env-back"></div>
+                        <div class="env-item">⌚</div> 
+                        <div class="env-front"></div>
+                        <div class="env-flap"></div>
+                        <div class="env-label">Gift #2</div>
+                    </div>
+
+                    <div class="envelope-wrapper" onclick="openEnvelope(this)">
+                        <div class="env-back"></div>
+                        <div class="env-item">💐</div> 
+                        <div class="env-front"></div>
+                        <div class="env-flap"></div>
+                        <div class="env-label">Gift #3</div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Grand Finale -->
+            <div class="btn-container">
+                <button class="wish-btn" onclick="triggerFinale()">Click for Final Surprise ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Finale Modal -->
+    <div id="custom-modal" class="modal" onclick="closeModal()">
+        <div class="modal-content">
+            <div id="finale-text">Happy birthday Purba,<br>many many happy returns of the day! 🎉</div>
+        </div>
+    </div>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // --- 1. Start Experience ---
+        function startExperience() {
+            const music = document.getElementById("bg-music");
+            music.volume = 0.5; 
+            music.play();
+
+            const welcome = document.getElementById("welcome-screen");
+            welcome.style.opacity = '0';
+            
+            setTimeout(() => {
+                welcome.style.display = 'none';
+                document.getElementById("main-content").style.display = 'block';
+                document.getElementById("balloon-container").style.display = 'block';
+                
+                requestAnimationFrame(() => {
+                    document.getElementById("main-content").style.opacity = '1';
+                });
+                
+                generateBalloons(); 
+            }, 500);
+        }
+
+        // --- 2. Balloon Generator ---
+        function generateBalloons() {
+            const container = document.getElementById('balloon-container');
+            const colors = [
+                'linear-gradient(135deg, #FFD700, #FDB931)', 
+                'linear-gradient(135deg, #FF6B6B, #C0392B)', 
+                'linear-gradient(135deg, #4ECDC4, #16A085)', 
+                'linear-gradient(135deg, #ffffff, #e0e0e0)'  
+            ];
+            
+            for (let i = 0; i < 15; i++) {
+                let balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                balloon.style.left = `${Math.random() * 90 + 5}vw`;
+                
+                let randomColor = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.background = randomColor;
+                balloon.style.borderBottomColor = randomColor.split(',')[1]; 
+                
+                balloon.style.animationDuration = `${Math.random() * 6 + 7}s`;
+                balloon.style.animationDelay = `${Math.random() * 5}s`;
+                
+                container.appendChild(balloon);
+            }
+        }
+
+        // --- 3. Envelopes (LOUD BURST SOUND) ---
+        function openEnvelope(element) {
+            if(element.classList.contains('is-open')) return;
+            element.classList.add('is-open');
+            
+            const burstAudio = document.getElementById('burst-sound');
+            burstAudio.currentTime = 0; 
+            burstAudio.volume = 0.8; // High volume for envelopes
+            burstAudio.play().catch(e => console.log(e));
+
+            const rect = element.getBoundingClientRect();
+            const x = (rect.left + rect.width / 2) / window.innerWidth;
+            const y = (rect.top + rect.height / 2) / window.innerHeight;
+            
+            confetti({ particleCount: 40, spread: 60, origin: { x: x, y: y }, colors: ['#FFD700', '#ffffff', '#FF6B6B'] });
+        }
+
+        // --- 4. Grand Finale (MULTIPLE LOW BURST SOUNDS + FIREWORKS) ---
+        function triggerFinale() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('active');
+
+            const bgMusic = document.getElementById("bg-music");
+            const finalAudio = document.getElementById("final-music");
+            const burstSrc = document.getElementById('burst-sound').src;
+            
+            bgMusic.volume = 0.1; 
+            finalAudio.play().catch(e => {});
+
+            finalAudio.onended = function() {
+                bgMusic.volume = 0.5;
+            };
+
+            // Fireworks Loop
+            var duration = 15 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 10001 };
+
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                
+                // 💥 VISUAL: Confetti Explosion
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.1, 0.9), y: Math.random() - 0.2 },
+                    colors: ['#FFD700', '#FF6B6B', '#4ECDC4', '#FFFFFF']
+                }));
+
+                // 🔊 AUDIO: Multiple Low Burst Sounds mapping the fireworks
+                let fireworkSound = new Audio(burstSrc);
+                fireworkSound.volume = 0.15; // LOW VOLUME for continuous popping
+                fireworkSound.play().catch(e => {});
+
+            }, 250); // This repeats every 0.25 seconds, simulating a firework show!
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
